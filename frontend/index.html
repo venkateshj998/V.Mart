@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>V.Mart - Online Shopping</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- =========================
+         Navigation Bar
+    ========================== -->
+    <header>
+
+        <div class="logo">
+            V.Mart
+        </div>
+
+        <nav>
+            <a href="#">Home</a>
+            <a href="#products">Products</a>
+            <a href="#categories">Categories</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+            <a href="#cart">🛒 Cart <span id="cart-count"></span></a>
+        </nav>
+
+    </header>
+
+
+    <!-- =========================
+         Hero Section
+    ========================== -->
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <h1>Welcome to V.Mart</h1>
+
+            <p>
+                Shop Smart. Live Better.
+            </p>
+
+            <button onclick="goToProducts()">
+                Shop Now
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         Categories
+    ========================== -->
+    <section class="categories" id="categories">
+
+        <h2>Shop by Category</h2>
+
+        <div class="category-container">
+
+            <div class="category">
+                <h3>Fashion</h3>
+                <p>Clothes & Style</p>
+            </div>
+
+            <div class="category">
+                <h3>Electronics</h3>
+                <p>Latest Gadgets</p>
+            </div>
+
+            <div class="category">
+                <h3>Footwear</h3>
+                <p>Shoes & Sandals</p>
+            </div>
+
+            <div class="category">
+                <h3>Accessories</h3>
+                <p>Bags, Watches & More</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         Featured Products
+    ========================== -->
+    <section class="products" id="products">
+
+        <h2>Featured Products</h2>
+
+        <div class="product-container">
+
+
+            <!-- Product 1 -->
+            <div class="product">
+
+                <div class="product-image">
+
+                    <img
+                        src="images/tshirt.png"
+                        alt="Classic T-Shirt"
+                    >
+
+                </div>
+
+                <h3>Classic T-Shirt</h3>
+
+                <p class="price">
+                    ₹599
+                </p>
+
+                <button onclick="addToCart('Classic T-Shirt', 599, 'images/tshirt.png')">
+                    Add to Cart
+                </button>
+
+            </div>
+
+
+            <!-- Product 2 -->
+            <div class="product">
+
+                <div class="product-image">
+
+                    <img
+                        src="images/shoes.png"
+                        alt="Running Shoes"
+                    >
+
+                </div>
+
+                <h3>Running Shoes</h3>
+
+                <p class="price">
+                    ₹1,999
+                </p>
+
+                <button onclick="addToCart('Running Shoes', 1999, 'images/shoes.png')">
+                    Add to Cart
+                </button>
+
+            </div>
+
+
+            <!-- Product 3 -->
+            <div class="product">
+
+                <div class="product-image">
+
+                    <img
+                        src="images/earphones.png"
+                        alt="Wireless Earphones"
+                    >
+
+                </div>
+
+                <h3>Wireless Earphones</h3>
+
+                <p class="price">
+                    ₹999
+                </p>
+
+                <button onclick="addToCart('Wireless Earphones', 999, 'images/earphones.png')">
+                    Add to Cart
+                </button>
+
+            </div>
+
+
+            <!-- Product 4 -->
+            <div class="product">
+
+                <div class="product-image">
+
+                    <img
+                        src="images/smartwatch.png"
+                        alt="Smart Watch"
+                    >
+
+                </div>
+
+                <h3>Smart Watch</h3>
+
+                <p class="price">
+                    ₹1,499
+                </p>
+
+                <button onclick="addToCart('Smart Watch', 1499, 'images/smartwatch.png')">
+                    Add to Cart
+                </button>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         Shopping Cart
+    ========================== -->
+    <section class="cart-section" id="cart">
+
+        <h2>Shopping Cart</h2>
+
+        <div class="cart-container">
+
+            <!-- Cart products will appear here -->
+            <div id="cart-items">
+
+                <p class="empty-cart">
+                    Your cart is empty.
+                </p>
+
+            </div>
+
+
+            <!-- Cart Total -->
+            <div class="cart-summary">
+
+                <h2>
+                    Total:
+                    <span id="cart-total">₹0</span>
+                </h2>
+
+                <button onclick="checkout()">
+                    Proceed to Checkout
+                </button>
+
+                <button onclick="goBackToShop()">
+                    Continue Shopping
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         Checkout Section
+    ========================== -->
+    <section class="checkout-section" id="checkout" style="display: none;">
+
+        <h2>Checkout</h2>
+
+        <div class="checkout-container">
+
+
+            <!-- Customer Details -->
+            <div class="checkout-box">
+
+                <h3>Customer Details</h3>
+
+
+                <label for="customerName">
+                    Full Name
+                </label>
+
+                <input
+                    type="text"
+                    id="customerName"
+                    placeholder="Enter your full name"
+                >
+
+
+                <label for="customerPhone">
+                    Mobile Number
+                </label>
+
+                <input
+                    type="tel"
+                    id="customerPhone"
+                    placeholder="Enter your mobile number"
+                >
+
+
+                <label for="customerEmail">
+                    Email
+                </label>
+
+                <input
+                    type="email"
+                    id="customerEmail"
+                    placeholder="Enter your email"
+                >
+
+
+                <label for="customerAddress">
+                    Address
+                </label>
+
+                <textarea
+                    id="customerAddress"
+                    placeholder="Enter your delivery address"
+                ></textarea>
+
+
+                <label for="customerCity">
+                    City
+                </label>
+
+                <input
+                    type="text"
+                    id="customerCity"
+                    placeholder="Enter your city"
+                >
+
+
+                <label for="customerPin">
+                    PIN Code
+                </label>
+
+                <input
+                    type="text"
+                    id="customerPin"
+                    placeholder="Enter PIN code"
+                >
+
+            </div>
+
+
+            <!-- Payment & Order Summary -->
+            <div class="checkout-box">
+
+                <h3>Payment Method</h3>
+
+
+                <label class="payment-option">
+
+                    <input
+                        type="radio"
+                        name="payment"
+                        value="cod"
+                        checked
+                    >
+
+                    Cash on Delivery
+
+                </label>
+
+
+                <label class="payment-option">
+
+                    <input
+                        type="radio"
+                        name="payment"
+                        value="upi"
+                    >
+
+                    UPI
+
+                </label>
+
+
+                <label class="payment-option">
+
+                    <input
+                        type="radio"
+                        name="payment"
+                        value="card"
+                    >
+
+                    Credit / Debit Card
+
+                </label>
+
+
+                <!-- Order Summary -->
+                <div class="order-summary">
+
+                    <h3>
+                        Order Summary
+                    </h3>
+
+
+                    <p>
+                        Subtotal:
+                        <span id="checkoutSubtotal">
+                            ₹0
+                        </span>
+                    </p>
+
+
+                    <p>
+                        Delivery:
+                        <span>
+                            FREE
+                        </span>
+                    </p>
+
+
+                    <hr>
+
+
+                    <h3>
+                        Total:
+                        <span id="checkoutTotal">
+                            ₹0
+                        </span>
+                    </h3>
+
+                </div>
+
+
+                <!-- Place Order -->
+                <button
+                    class="place-order-btn"
+                    onclick="placeOrder()"
+                >
+                    Place Order
+                </button>
+
+
+                <!-- Back to Cart -->
+                <button
+                    class="continue-shopping-btn"
+                    onclick="goBackToCart()"
+                >
+                    Back to Cart
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         About Section
+    ========================== -->
+    <section id="about" class="about-section">
+
+        <h2>About V.Mart</h2>
+
+        <p>
+            V.Mart is an online shopping platform where you can
+            discover quality fashion, electronics, footwear and
+            accessories at affordable prices.
+        </p>
+
+    </section>
+
+
+    <!-- =========================
+         Contact Section
+    ========================== -->
+    <section id="contact" class="contact-section">
+
+        <h2>Contact V.Mart</h2>
+
+        <p>
+            Have questions? We are here to help.
+        </p>
+
+    </section>
+
+
+    <!-- =========================
+         Footer
+    ========================== -->
+    <footer>
+
+        <h3>
+            V.Mart
+        </h3>
+
+        <p>
+            © 2026 V.Mart. All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- =========================
+         JavaScript
+    ========================== -->
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>
